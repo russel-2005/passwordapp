@@ -53,9 +53,13 @@ void User::deletePassword() {
     string site;
     cout << "Enter site name to delete: ";
     getline(cin, site);
-    auto it = remove_if(passwords.begin(), passwords.end(), [&](Password &p) { return p.getSite() == site; });
-    if (it != passwords.end()) {
-        passwords.erase(it, passwords.end());
+
+    // delete matching passwords (in case of dups)
+    auto removeNew = remove_if(passwords.begin(), passwords.end(), [&](Password &password) { 
+        return password.getSite() == site; 
+    });
+    if (removeNew != passwords.end()) {
+        passwords.erase(removeNew, passwords.end());
         cout << "Password deleted.\n";
     } else {
         cout << "Site not found.\n";
@@ -112,38 +116,38 @@ void User::sortPasswords() {
     switch(options) {
         case 1:
             sort(passwords.begin(), passwords.end(),
-                [](const Password &a, const Password &b) {
-                    return a.getSite() < b.getSite();
+                [](const Password &firstPass, const Password &secondPass) {
+                    return firstPass.getSite() < secondPass.getSite();
                 });
             break;
         case 2:
             sort(passwords.begin(), passwords.end(),
-                [](const Password &a, const Password &b) {
-                    return a.getSite() > b.getSite();
+                [](const Password &firstPass, const Password &secondPass) {
+                    return firstPass.getSite() > secondPass.getSite();
                 });
             break;
         case 3:
             sort(passwords.begin(), passwords.end(),
-                [](const Password &a, const Password &b) {
-                    return a.getUsername() < b.getUsername();
+                [](const Password &firstPass, const Password &secondPass) {
+                    return firstPass.getUsername() < secondPass.getUsername();
                 });
             break;
         case 4:
             sort(passwords.begin(), passwords.end(),
-                [](const Password &a, const Password &b) {
-                    return a.getUsername() > b.getUsername();
+                [](const Password &firstPass, const Password &secondPass) {
+                    return firstPass.getUsername() > secondPass.getUsername();
                 });
             break;
             case 5:
                 sort(passwords.begin(), passwords.end(),
-                    [](const Password &a, const Password &b) {
-                        return a.getPassword().size() < b.getPassword().size();
+                    [](const Password &firstPass, const Password &secondPass) {
+                        return firstPass.getPassword().size() < secondPass.getPassword().size();
                     });
                 break;
             case 6:
                 sort(passwords.begin(), passwords.end(),
-                    [](const Password &a, const Password &b) {
-                        return a.getPassword().size() > b.getPassword().size();
+                    [](const Password &firstPass, const Password &secondPass) {
+                        return firstPass.getPassword().size() > secondPass.getPassword().size();
                     });
                 break;
             default: 
