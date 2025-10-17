@@ -1,2 +1,34 @@
 # passwordapp
-password manager and generator. 
+password manager and generator for pssd. 
+
+# Team Submission: 
+Team Name: Team1520
+Lap Yin Fu - a1889494 
+
+Topic Title: Password Manager 
+Description:  I will make a password manager that stores given passwords and generates new passwords. The password manager will be able to sort the passwords alphabetically (eg Apple Password, CommBank Password, PayPal Password, etc), by length and by date it was added to the password manager. 
+
+# How to run:
+Use the makefile to run the passwordapp. 
+Example:
+make
+./password_manager
+
+# Password Manager:
+A simple command-line password manager in C++ that supports:
+- Multiple user profiles
+- Password generation (simple, normal, complex)
+- Sorting and searching stored passwords
+- Saving passwords to user-specific files
+
+# How to run on Linux:
+1. Clone the repository
+2. Build the program using makefile
+make
+3. Run the program 
+./password_manager
+
+# Features:
+Generate and store passwords with user-defined length
+Search passwords by site name
+Support for multiple users
