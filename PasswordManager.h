@@ -3,6 +3,7 @@
 
 #include "User.h"
 
+// Handles menu options and user interactions
 class PasswordManager {
 public:
     void run();

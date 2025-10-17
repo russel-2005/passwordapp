@@ -1,7 +1,7 @@
 CC := g++ 
 CFLAGS := -std=c++17 -Wall -Wextra -O2
 SOURCES := $(wildcard *.cpp)
-TARGET := passwordapp
+TARGET := passwordmanager
 
 all: $(TARGET)
 

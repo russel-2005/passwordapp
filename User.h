@@ -6,6 +6,7 @@
 #include "Password.h"
 using namespace std;
 
+// user class 
 class User {
 private:
     string username;

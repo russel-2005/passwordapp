@@ -4,13 +4,16 @@
 using namespace std;
 
 void PasswordManager::run() {
+    // to select user profile for passwordapp 
     string username;
     cout << "Enter Password Manager Username: ";
     getline(cin, username);
     User user(username);
     cout << "Welcome, " << username << "!\n";
 
+    // main menu options for user. 
     int options;
+
     while (true) {
         cout << "\n=== PASSWORD MANAGER ===\n";
         cout << "===     OPTIONS:     ===\n";

@@ -6,15 +6,18 @@
 
 using namespace std;
 
+// load specific user details
 User::User(string uname) : username(uname) {
     filename = username + "_passwords.txt";
     loadPassword();
 }
 
+// save user details when object is destroyed 
 User::~User() {
     savePassword();
 }
 
+// add new password 
 void User::addPassword() {
     string site, uname, pass;
     cout << "Enter the site name: ";
@@ -27,6 +30,7 @@ void User::addPassword() {
     cout << "Password added!\n";
 }
 
+// edit existing password/s 
 void User::editPassword() {
     string site;
     cout << "Enter site name to edit: ";
@@ -44,6 +48,7 @@ void User::editPassword() {
     cout << "Site not found.\n";
 }
 
+// delete specific stored password/s 
 void User::deletePassword() {
     string site;
     cout << "Enter site name to delete: ";
@@ -57,6 +62,7 @@ void User::deletePassword() {
     }
 }
 
+// view all saved passwords 
 void User::viewPasswords() const {
     if (passwords.empty()) {
         cout << "No passwords stored.\n";
@@ -68,6 +74,7 @@ void User::viewPasswords() const {
     }
 }
 
+// search for specifc password by name of site 
 void User::searchPassword() const {
     string site;
     cout << "Enter site name to search: ";
@@ -83,6 +90,7 @@ void User::searchPassword() const {
         cout << "No password found for site: " << site << "\n";
 }
 
+// sort passwords based on user choice 
 void User::sortPasswords() {
     if (passwords.empty()) { 
         cout << "No passwords added, cannot sort.\n";
@@ -148,6 +156,7 @@ void User::sortPasswords() {
 
 }
 
+// generate a password given user options
 string User::generatePassword() {
     int choice;
     int length;
@@ -173,18 +182,21 @@ string User::generatePassword() {
     else
         charset = letters + numbers + symbols;
 
+    // generate the random password 
     string password;
+    // used to improve randomness 
     random_device rand;
     mt19937 gen(rand());
     uniform_int_distribution<> dist(0, charset.size() - 1);
 
-    for (int i = 0; i < length; ++i)
+    for (int i = 0; i < length; i++)
         password += charset[dist(gen)];
 
     cout << "Generated Password: " << password << "\n";
     return password;
 }
 
+// add the generated password to save 
 void User::addGeneratedPassword() {
     string site;
     string username;
@@ -197,6 +209,7 @@ void User::addGeneratedPassword() {
     cout << "Generated password added!\n";
 }
 
+// load saved passwords 
 void User::loadPassword() {
     ifstream file(filename);
     if (!file.is_open()) {
@@ -211,6 +224,7 @@ void User::loadPassword() {
     file.close();
 }
 
+// save passwords to file 
 void User::savePassword() const {
     ofstream file(filename);
     for (const auto &password : passwords) {
@@ -219,6 +233,7 @@ void User::savePassword() const {
     file.close();
 }
 
+// get the username 
 string User::getUsername() const { 
     return username;
 }
