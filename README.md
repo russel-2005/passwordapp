@@ -4,9 +4,11 @@ password manager and generator for pssd.
 # Team Submission: 
 Team Name: Team1520
 Lap Yin Fu - a1889494 
-
 Topic Title: Password Manager 
-Description:  I will make a password manager that stores given passwords and generates new passwords. The password manager will be able to sort the passwords alphabetically (eg Apple Password, CommBank Password, PayPal Password, etc), by length and by date it was added to the password manager. 
+Description: 
+I will make a password manager that stores given passwords and generates new passwords. The password manager will be able to sort the passwords alphabetically (eg Apple Password, CommBank Password, PayPal Password, etc), by length and by date it was added to the password manager.
+
+NOTE: Sorting by date added has been removed due to being buggy and is not working properly. 
 
 # How to run:
 Use the makefile to run the passwordapp. 
