@@ -43,12 +43,16 @@ make
 - Support for multiple users
 - Look at Ash_passwords.txt and James_passwords.txt for examples of stored and generated passwords. You can do this directly by looking through the txt file or by selecting their profile when you open the program. Simply use Ash for James as the username when prompted at the start.
 
-# Future Features
+# Future Features:
 - Encrypt stored passwords.
 - Add export/import options (from txt files, enc files, csv files, etc.) 
 - Implement proper GUI.
 
-# Individual Contribution and Reflection
+# Examples: 
+<img width="414" height="738" alt="image" src="https://github.com/user-attachments/assets/38832218-794f-486b-a067-57392b6a5281" />
+<img width="451" height="602" alt="image" src="https://github.com/user-attachments/assets/49588fc6-1e0c-4f01-ae11-4e4802449e4a" />
+
+# Individual Contribution and Reflection:
 - Contribution:
 I developed this project independently, including: Designing the class structure (Password, PasswordManager, User).
 Implementing password generation and file handling. Writing and testing the Makefile and documentation.
