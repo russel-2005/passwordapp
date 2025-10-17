@@ -34,3 +34,4 @@ make
 - Generate and store passwords with user-defined length
 - Search passwords by site name
 - Support for multiple users
+- Look at Ash_passwords.txt and James_passwords.txt for examples of stored and generated passwords. You can do this directly by looking through the txt file or by selecting their profile when you open the program. Simply use Ash for James as the username when prompted at the start. 
