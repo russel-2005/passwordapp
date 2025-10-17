@@ -47,3 +47,16 @@ make
 - Encrypt stored passwords.
 - Add export/import options (from txt files, enc files, csv files, etc.) 
 - Implement proper GUI.
+
+# Individual Contribution and Reflection
+- Contribution:
+I developed this project independently, including: Designing the class structure (Password, PasswordManager, User).
+Implementing password generation and file handling. Writing and testing the Makefile and documentation.
+Created GitHub Repository. 
+
+- Reflection:
+This project helped me improve in object oriented design in c++.
+Practice in proper file input and output and persistence. 
+Building and testing a C++ program.
+I have had a lot more experience with documentation. This README
+provides all the documentation for this project. 
